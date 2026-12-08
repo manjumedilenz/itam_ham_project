@@ -11,7 +11,7 @@ from .models import Asset, Employee, Department, Location, Vendor, Assignment, M
 from .seed import seed_data
 
 Base.metadata.create_all(bind=engine)
-app = FastAPI(title="IT Hardware Asset Management", version="1.0.0", description="Hardware asset lifecycle management API")
+app = FastAPI(title="IT Hardware Asset Management Medilenz", version="1.0.0", description="Hardware asset lifecycle management API")
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
 
