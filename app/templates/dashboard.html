@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Asset Dashboard</h1><p>Monitor your organization's hardware inventory and lifecycle.</p></div><a class="btn primary" href="/assets/new">＋ Register Asset</a></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top"><span>Total Assets</span><i>▣</i></div><strong>{{ total }}</strong><small>All registered hardware</small></div>
+<div class="stat-card"><div class="stat-top"><span>Assigned</span><i>♙</i></div><strong>{{ assigned }}</strong><small>Currently with employees</small></div>
+<div class="stat-card"><div class="stat-top"><span>Available Stock</span><i>▤</i></div><strong>{{ stock }}</strong><small>Ready for deployment</small></div>
+<div class="stat-card"><div class="stat-top"><span>Under Repair</span><i>⚒</i></div><strong>{{ repair }}</strong><small>Maintenance in progress</small></div>
+</div>
+<div class="alert-card"><div class="alert-icon">!</div><div><b>Warranty attention required</b><p>{{ warranty }} asset(s) have warranty expiring within 30 days or already expired.</p></div><a href="/reports">View report →</a></div>
+<div class="two-col"><section class="panel"><div class="panel-head"><div><h2>Asset Status</h2><p>Inventory distribution by lifecycle status</p></div><a href="/assets">View inventory →</a></div>
+{% for name,count in statuses %}<div class="bar-row"><div><span>{{ name }}</span><b>{{ count }}</b></div><div class="bar"><span style="width:{{ (count / total * 100) if total else 0 }}%"></span></div></div>{% else %}<p class="empty">No assets registered yet.</p>{% endfor %}</section>
+<section class="panel"><div class="panel-head"><div><h2>Recent Activity</h2><p>Latest asset lifecycle events</p></div></div>{% for item in recent %}<div class="activity"><span class="activity-dot"></span><div><b>{{ item.action }}</b><p>{{ item.details }}</p><small>{{ item.created_at.strftime('%d %b %Y, %I:%M %p') }}</small></div></div>{% else %}<p class="empty">Activity will appear here.</p>{% endfor %}</section></div>
+<section class="panel table-panel"><div class="panel-head"><div><h2>Recently Added Assets</h2><p>Latest hardware registered in inventory</p></div><a href="/assets">All assets →</a></div><div class="table-wrap"><table><thead><tr><th>ASSET TAG</th><th>HARDWARE</th><th>SERIAL NUMBER</th><th>STATUS</th><th>PURCHASE COST</th></tr></thead><tbody>{% for a in assets %}<tr><td><a class="asset-link" href="/assets/{{ a.id }}">{{ a.asset_tag }}</a></td><td><b>{{ a.manufacturer }} {{ a.model }}</b><small>{{ a.category }}</small></td><td>{{ a.serial_number }}</td><td><span class="pill {{ a.status|lower|replace(' ','-') }}">{{ a.status }}</span></td><td>₹{{ "{:,.2f}".format(a.purchase_cost) }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No assets yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

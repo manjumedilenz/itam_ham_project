@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title or 'ITAM' }} | ITAM</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">A</span><div><b>AssetFlow</b><small>IT ASSET MANAGEMENT</small></div></div><div class="nav-label">WORKSPACE</div>
+<a href="/" class="{{ 'active' if request.url.path=='/' else '' }}">▦ <span>Dashboard</span></a>
+<a href="/assets" class="{{ 'active' if request.url.path.startswith('/assets') else '' }}">▣ <span>Hardware Assets</span></a>
+<a href="/employees" class="{{ 'active' if request.url.path=='/employees' else '' }}">♙ <span>Employees</span></a>
+<a href="/vendors" class="{{ 'active' if request.url.path=='/vendors' else '' }}">▤ <span>Vendors</span></a>
+<a href="/maintenance" class="{{ 'active' if request.url.path=='/maintenance' else '' }}">⚒ <span>Maintenance</span></a>
+<a href="/reports" class="{{ 'active' if request.url.path=='/reports' else '' }}">▥ <span>Reports</span></a>
+<div class="sidebar-bottom"><div class="avatar">IT</div><div><b>IT Administrator</b><small>Asset Management</small></div></div></aside>
+<main class="main"><header class="topbar"><div><span class="crumb">IT OPERATIONS</span><span class="slash"> / </span><b>{{ title or 'Dashboard' }}</b></div><div class="top-actions"><span class="online-dot"></span><span>System Online</span><span class="top-avatar">IT</span></div></header>
+<div class="content">{% block content %}{% endblock %}</div><footer>AssetFlow ITAM <span>Hardware lifecycle management · Local development edition</span></footer></main></div></body></html>
